@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobil_navigation"
+    app:startDestination="@id/nav_productos">
+
+    <fragment
+        android:id="@+id/nav_productos"
+        android:name="com.example.mc_servidor.ProductosFragment"
+        android:label="Productos"
+        tools:layout="@layout/fragment_productos" />
+
+    <fragment
+        android:id="@+id/nav_pedido"
+        android:name="com.example.mc_servidor.PedidoFragment"
+        android:label="Pedido"
+        tools:layout="@layout/fragment_pedido">
+
+        <argument
+            android:name="id_pedido"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <!-- AÑADIDO: Argumento para el número de pedido en milisegundos -->
+        <argument
+            android:name="num_pedido"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+        <argument
+            android:name="importe_total"
+            app:argType="float"
+            android:defaultValue="0.0" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_global_pedido"
+        app:destination="@id/nav_pedido"
+        app:enterAnim="@android:anim/fade_in"
+        app:exitAnim="@android:anim/fade_out" />
+
+</navigation>
